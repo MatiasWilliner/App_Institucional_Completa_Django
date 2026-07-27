@@ -1,0 +1,39 @@
+{% extends "base_principal.html"%}
+{% load static %}
+
+{% block titulo%}Talleres{%endblock%}
+
+{% block content %}
+
+
+<!-- Listado de talleres
+================================================== -->
+<section class="section">
+	<nav class="navbar navbar-inverse nav-filtros">
+		<div class="container-fluid">
+			<div class="navbar-header-filtros">
+				<h1 class="navbar-brand-noticias p-filtros navbar-brand-filtros">Nuestros talleres</h1>
+			</div>
+		</div>
+	</nav>
+</section>
+
+<!-- Paginación -->
+<div class="row">
+	<div class="col-md-4">
+	</div>
+	<div class="col-md-4">
+		<div class="mejora-paginacion">
+			<div class="pagination btn-group" role="group" aria-label="Basic example">
+				<button id="prev-page" type="button" class="btn btn-noticias">Anterior</button>
+				<button id="pagina-actual" type="button" class="btn btn-noticias disabled">1</button>
+				<button id="next-page" type="button" class="btn btn-noticias">Siguiente</button>
+			</div>
+		</div>
+	</div>
+	<div class="col-md-4">
+	</div>
+</div>
+
+
+{% endblock %}
