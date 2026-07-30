@@ -1,0 +1,52 @@
+{% extends "base_gestion.html"%}
+{% load static %}
+
+{% block titulo%}Inicio de sesión{%endblock%}
+
+{% block content %}
+
+
+<!-- Lugar donde se cargan las alertas
+================================================== -->
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert {{ message.tags }} alert-dismissible" role="alert">
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+      {{ message }}
+    </div>
+  {% endfor %}
+{% endif %}
+
+<!-- Formulario de inicio de sesión y botones
+================================================== -->
+<section class="section">
+	<div class="container administrador-contenido">
+    <div class="centrar">
+      <h1 class="card-text-login">Administrador de contenido</h1><br>
+      <img class="imagen-panel" src='{% static "app_gestion/images/imagen_logo.png"%}' alt="logo institución">
+			<br>
+      <div class="centrar">
+			  <br>
+        <!-- Formulario -->
+        <form method="POST" action="/iniciar_sesion">
+          {% csrf_token %}
+          <p>
+            {{ form.username.label_tag }}<br>
+            {{ form.username}}
+          </p>
+          <p>
+            {{ form.password.label_tag }}<br>
+            {{ form.password}}
+          </p>
+          <button class="btn btn-primary login">Iniciar sesión</button>
+        </form>
+        <br>
+			</div>
+			<br>
+		</div>
+	</div>
+	<br>
+</section>
+
+
+{% endblock %}

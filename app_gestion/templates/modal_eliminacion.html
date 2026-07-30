@@ -1,0 +1,21 @@
+<!-- Modal para la eliminación
+=============================================== -->
+<div class="modal-dialog" role="document">
+  <div class="modal-content">
+    <!-- Título -->
+    <div class="modal-header">
+      <h4 class="modal-title">{{titulo}}</h4>
+    </div>
+    <!-- Contenido -->
+    <div class="modal-body">
+      {% csrf_token %}
+    </div>
+    <!-- Botones -->
+    <div class="modal-footer">
+      <button type="button" onclick="eliminar({{objeto.id}});" class="btn btn-primary" data-dismiss="modal">Confirmar eliminación</button>
+      <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div> 
+  </div>
+</div>
+
+

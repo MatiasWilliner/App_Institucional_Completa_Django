@@ -1,0 +1,534 @@
+/* ------------------------------------- Estilos panel de edición de contenido ------------------------------------- */
+
+
+
+
+/* Estilos de la página login */
+
+.card-text-login{
+	font-family: 'Roboto';
+	font-weight: normal;
+}
+.btn.btn-primary.login{
+	background-color: #0D1B2A;
+	color: #ffffff;
+}
+.btn.btn-primary.login:hover{
+	background-color:#1B4F72;
+	color: #ffffff;
+}
+.link_login{
+	color: #000000;
+}
+.link_login:hover{
+	color: #0D1B2A;
+}
+
+
+/* Estilos barra de navegación del panel */
+
+.navbar-container {
+    align-items: center;
+	margin-top: 2%;
+    margin-bottom: 2%;
+}
+
+
+/* Estilos del pie de página del panel*/
+
+#credits {
+    padding: 4%;
+}
+
+
+/* Estilos de la página menu general */
+
+.card-body-panel{
+	background-color: #0D1B2A;
+	border-color: #ffffff;
+	border-style: solid;
+}
+.titulo-card-edicion{
+	color: #ffffff;
+	font-weight: normal;
+}
+.card-body-panel-nuestro-trabajo{
+	background-color:#3D7DBA;
+	border-color: #ffffff;
+	border-style: solid;
+}
+.card-body-panel-novedades{
+	background-color:#2CA9A1;
+	border-color: #ffffff;
+	border-style: solid;
+}
+
+.btn.btn-danger-edicion{
+	background-color: #000000;
+	color: #ffffff;
+}
+.btn.btn-danger-edicion:hover{
+	background-color: #616161;
+	color: #ffffff;
+}
+.titulo-card-edicion-v2{
+	color: #000000;
+	font-weight: normal;
+}
+
+
+/* Estilos de los modales */
+
+.btn-danger{
+    background-color: #c64d4d;
+    border-color: #c64d4d;
+}
+.btn-danger:hover {
+    background-color: #e76969;
+    border-color: #e76969;
+}
+.btn-danger:focus {
+    background-color: #e76969;
+    border-color: #e76969;
+}
+.btn-primary{
+    background-color: #0D1B2A;
+    border-color: #0D1B2A;
+	color:#ffffff
+}
+.btn-primary:hover {
+    background-color:  #1B4F72;
+    border-color:  #1B4F72;
+}
+.btn-primary:focus {
+    background-color:  #1B4F72;
+    border-color:  #1B4F72;
+}
+
+
+/* Estilos de las páginas ABM */
+
+/* Fila de titulos de la tabla */
+table.dataTable.table-sm>thead>tr th.dt-orderable-asc, 
+table.dataTable.table-sm>thead>tr th.dt-orderable-desc,
+.table>colgroup+thead>tr:first-child>th{
+	background-color: rgb(0, 0, 0);
+    color: white;
+    font-weight: normal;
+	border-color: white;
+	border-style: solid;
+}
+table.dataTable.table-sm>thead>tr th.dt-type-numeric span.dt-column-order{
+	right: .20rem !important;
+	left: .0rem !important;
+}
+table.dataTable th.dt-type-numeric{
+	text-align: left !important;
+}
+table.dataTable th.dt-type-date{
+	text-align: left !important;
+}
+table.dataTable td.dt-type-numeric{
+	text-align: left !important;
+}
+table.dataTable th.dt-type-numeric div.dt-column-header{
+	flex-direction: row !important;
+}
+table.dataTable thead>tr>th div.dt-column-header{
+    gap: 25px !important;
+}
+/* Títulos de la tabla */
+h4, .h4 {
+    font-family: "Roboto";
+    font-weight: normal !important;
+    margin-bottom: 0px !important;
+    margin-top: 0;
+}
+/* Flechas de ordenamiento */
+table.dataTable thead>tr>th.dt-orderable-asc span.dt-column-order:before, 
+table.dataTable thead>tr>th.dt-orderable-asc span.dt-column-order:after, 
+table.dataTable thead>tr>th.dt-orderable-desc span.dt-column-order:before, 
+table.dataTable thead>tr>th.dt-orderable-desc span.dt-column-order:after{
+	line-height: 100% !important;
+    font-size: 100%;
+	opacity:1 !important;
+}
+table.dataTable.table-sm>thead>tr th.dt-type-date span.dt-column-order{
+    left: -8% !important;
+}
+table.dataTable th.dt-type-date div.dt-column-header{
+    flex-direction: row !important;
+}
+table.dataTable.table-sm>thead>tr th.dt-orderable-asc span.dt-column-order:hover,
+table.dataTable.table-sm>thead>tr th.dt-orderable-desc span.dt-column-order:hover{
+	color:#b9b9b9;
+}
+table.dataTable.table-sm>thead>tr th.dt-orderable-asc span.dt-column-order:focus,
+table.dataTable.table-sm>thead>tr th.dt-orderable-desc span.dt-column-order:focus{
+	color:#b9b9b9;
+}
+/* Fila de contenido */
+table.table.dataTable>tbody>tr {
+    background-color: #b9b9b9 !important;
+}
+/* Tabla del datatable */
+table {
+    margin-bottom: 2% !important;
+}
+/* Textos de buscar y mostrar */
+label {
+    display: inline-block;
+    max-width: 100%;
+    font-weight: 700;
+}
+/* Input del buscar */
+div.dt-container div.dt-search input {
+    margin-right: 5% !important;
+    display: inline-block;
+    width: auto;
+}
+/* Contenedor de select de páginas */
+div.dt-container div.dt-length select {
+    margin-bottom: 5% !important;
+	margin-right: 0px !important;
+}
+div.dt-container div.dt-length label{
+	margin-left: 5% !important;
+}
+/* Botones de paginación */
+button {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    background-color: #000000;
+    color: #ffffff;
+    border-style:solid;
+    border-color: #ffffff;
+}
+button:hover{
+	background-color: #b9b9b9;
+}
+nav{
+    margin-bottom: 2%;
+}
+div.dt-container div.dt-paging {
+    text-align: right;
+    margin-right: 5% !important;
+}
+.dt-paging-button.page-item.active button.page-link{
+  	background-color: #0D1B2A !important;
+	color: white !important;
+    border: 1px solid #0D1B2A !important;
+    border-radius: 4px;
+}
+/* Texto de paginación */
+.dt-info{
+	text-align: left;
+    margin-left: 5% !important;
+}
+a {
+    color: #000000;
+}
+/* Estilos botones cargar, editar y eliminar */
+.btn-accion:hover {
+    background-color: #1B4F72;
+    border-color: #1B4F72;
+    color: #ffffff;
+}
+.btn-accion {
+    background-color: #0D1B2A;
+    border-color: #0D1B2A;
+    color: #ffffff;
+	margin-right: 2%;
+}
+.alineado-btn-cargar{
+	text-align: right;
+}
+.btn-editar{
+	margin:2%;
+}
+.btn-eliminar{
+	margin:2%;
+}
+.btns{
+	display: flex;
+    align-items: baseline;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: stretch;
+    justify-content: center;
+}
+/* Título del abm */
+.titulo-abm{
+	text-decoration: underline !important;
+}
+/* imágen de la tabla */
+.imagen-tabla{
+	width: 100px;
+	height: 50px;
+}
+
+/* Estilos de las alertas */
+
+.alert.alert-danger{
+	background-color: #c64d4d;
+	color:#ffffff;
+	font-family: 'Roboto';
+}
+.alert.alert-success{
+	background-color: #1B4F72;
+	color:#ffffff;
+	font-family: 'Roboto';
+}
+.close {
+    opacity: inherit;
+}
+
+
+
+/* ------------------------------------- Adaptación a diferentes pantallas ------------------------------------- */
+
+
+
+
+@media (max-width:490px) {
+	
+	/* Adaptación cuadro de búsqueda */
+	div.dt-container div.dt-search input {
+    	margin-bottom: 2% !important;
+	}
+	/* Adaptación botón de carga */
+	.alineado-btn-cargar{
+		text-align: center;
+	}
+	.btn-cargar{
+		margin-right: 0%;
+	}
+	/* Adaptación de la imagen del panel */
+	.imagen-panel{
+		width: 220px !important;
+		height: 220px !important;
+	}
+	.img-thumbnail {
+    	margin-top: 10%;
+	}
+
+}
+
+@media (min-width:491px) and (max-width:767px) {
+	
+	/* Adaptación barra de navegación del panel */
+	.navbar-container {
+		align-items: center;
+		margin-top: -6%;
+		margin-bottom: -6%;
+	}
+	div.dt-container div.dt-search input {
+    	margin-bottom: 2% !important;
+	}
+	.navbar-nav {
+    	margin-top: 2%;
+	}
+	/* Adaptación botón de carga */
+	.alineado-btn-cargar{
+		text-align: center;
+	}
+	.btn-cargar{
+		margin-right: 0%;
+	}
+	/* Adaptación de la imagen del panel */
+	.imagen-panel{
+		width: 350px !important;
+		height: 300px !important;
+	}
+	.img-thumbnail {
+    	margin-top: 5%;
+	}
+	
+}
+
+@media (min-width:768px) and (max-width:1023px) {
+	
+	/* Adaptación barra de navegación del panel */
+	.navbar-container {
+    	align-items: center;
+		margin-top: 1%;
+    	margin-bottom: 1%;
+	}
+	.navbar-right {
+        margin-right: 15px;
+    }
+	.nav.navbar-nav.contenido {
+    	margin-top: -25% !important;
+	}
+	/* Adaptación de la imagen del panel */
+	.imagen-panel{
+		width: 350px !important;
+		height: 325px !important;
+	}
+	.img-thumbnail {
+    	margin-top: 5%;
+	}
+	/* Adaptación imágen de la tabla */
+	.imagen-tabla{
+		width: 150px;
+		height: 100px;
+	}
+	
+}
+
+@media (min-width:1023px) {
+	
+	/* Adaptación barra de navegación del panel */
+	.navbar-container {
+    	align-items: center;
+		margin-top: -3%;
+    	margin-bottom: -3%;
+	}
+	.navbar-right {
+        float: right !important;
+        margin-right: 15px;
+    }
+	.nav.navbar-nav.contenido {
+    	margin-top: -18%!important;
+	}
+	/* Adaptación de la imagen del panel */
+	.imagen-panel{
+		width: 350px !important;
+		height: 330px !important;
+	}
+	div.dt-container div.dt-length select {
+		font-size: medium;
+	}
+
+}
+
+@media (min-width:1024px) and (max-width:1190px){
+	
+	/* Adaptación barra de navegación del panel */
+	.navbar-nav.contenido {
+    	margin-top: -18% !important;
+	}
+	/* Adaptación imágen de login */
+	.img-institucion {
+    	width: 250px;
+    	height: auto;
+	}
+	/* Adaptación imágen de la tabla */
+	.imagen-tabla{
+		width: 200px;
+		height: 150px;
+	}
+
+}
+
+@media (min-width:1200px) and (max-width:1900px) {
+	
+	/* Adaptación container */
+	.container {
+        width: 1200px;
+    }
+	/* Adaptación letra general */
+	body {
+    	font: normal 25px "Roboto";
+	}
+	/* Adaptación pie de página */
+	#credits {
+		font-size: 20px;
+	}
+	/* Adaptación barra de navegación del panel */
+	.navbar-inverse .navbar-nav>li>a {
+    	font-size: 20px;
+	}
+	.navbar-text {
+		font-size: 20px;
+	}
+	.navbar-nav.contenido {
+    	margin-top: -10%!important;
+	}
+	/* Adaptación select de páginas a mostrar */
+	div.dt-container div.dt-length select {
+		font-size: x-large !important;
+	}
+	/* Adaptación imágen de la tabla */
+	.imagen-tabla{
+		width: 200px;
+		height: 150px;
+	}
+
+}
+
+@media (min-width:1901px){
+
+	/* Adaptación card edición */
+	.titulo-card-edicion{
+		font-size: 40px;
+	}
+	/* Adaptación imagen panel de edición */
+	.imagen-panel {
+        width: 400px !important;
+        height: 550px !important;
+    }
+	/* Adaptación barra de navegación */
+	.navbar-inverse .navbar-nav>li>a {
+        font-size: 25px;
+        margin-top: -35%;
+    }
+	.navbar-text {
+		font-size: 25px;
+	}
+	.navbar-container {
+        align-items: center;
+        margin-top: 1% !important;
+        margin-bottom: 2% !important;
+    }
+	.navbar-nav.contenido {
+    	margin-top: -25% !important;
+	}
+	/* Adaptación pie página */
+	#credits {
+		font-size: 25px;
+	}
+	/* Adaptación título h4 */
+	h4{
+		font-size: 30px !important;
+	}
+	/* Adaptación título abm */
+	.titulo-abm{
+		font-size: 50px !important;
+	}
+	/* Adaptación texto */
+	body {
+    	font: normal 30px "Roboto";
+	}
+	/* Adaptación select cantidad de páginas */
+	div.dt-container div.dt-length select {
+		font-size: xx-large !important;
+	}
+	/* Adaptación flechas de ordenamiento */
+	table.dataTable.table-sm>thead>tr th.dt-orderable-asc span.dt-column-order,
+	table.dataTable.table-sm>thead>tr th.dt-orderable-desc span.dt-column-order{
+    	right: 1.5rem !important;
+	}
+	/* Adaptación container */
+	.container {
+		width: 1870px;
+    }
+	/* Adaptación botones */
+	.btn {
+    	font-weight: 400;
+    	text-transform: uppercase;
+    	font-size: 20px;
+    	letter-spacing: 3px;
+	}
+	/* Adaptación de cuadro de busqueda */
+	.form-control {
+        margin-top: 0%;
+    }
+	/* Adaptación imágen de la tabla */
+	.imagen-tabla{
+		width: 250px;
+		height: 200px;
+	}
+
+}
