@@ -1,0 +1,106 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="es-ar">
+
+	<!-- Estilos y configuraciones generales
+	================================================== -->
+	<head>
+
+		<!-- Configuraciones generales -->
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		
+		<!-- Título de la pestaña -->
+		<title>{% block titulo%}Panel de gestión de contenido{%endblock%}</title>
+		
+		<!-- Estilos  -->
+		<link rel='stylesheet' href='{% static "app_gestion\css\bootstrap.min.css" %}'>
+		<link rel='stylesheet' href='{% static "app_gestion\css\animate.min.css" %}'>
+		<link rel='stylesheet' href='{% static "app_principal\css\estilos-personalizados.css" %}'/>
+		<link rel='stylesheet' href='{% static "app_gestion\css\estilos-personalizados-panel-edicion.css" %}'/>
+		<link rel="stylesheet" href='{% static "app_gestion\css\fonts.css" %}'>
+		<link rel='stylesheet' href='{% static "app_gestion/bootstrap-icons/bootstrap-icons.css" %}'/>
+
+		<!-- Estilos extra -->
+		{% block extracss%}
+		{% endblock%}
+
+		<!-- Ícono de la pestaña -->
+		<link rel="shortcut icon" href='{% static "app_gestion/images/logo.png"%}' />
+		
+		<!-- Ícono del buscador -->
+		<link rel="icon" href='{% static "app_gestion/images/logo.png"%}' />
+				
+	</head>
+
+	<!-- Cuerpo de la página
+	================================================== -->
+	<body>
+		
+		<!-- Encabezado y barra de nevegación -->
+		<header id="header" class="navbar navbar-inverse" role="banner">
+			<div class="container body_pie_navbar">
+				<div class="container navbar-header">
+					<div class="navbar-container">
+						<!-- Logo y título -->
+						<div class="navbar-left">
+							<a href="{% url 'app_principal:home' %}" class="lighter">
+								<img src='{% static "app_gestion/images/logo.png"%}' alt="Logo" class="imagen_barra">
+							</a>
+						</div>
+						<!-- Botón responsive -->
+						{% if user.is_authenticated  %}
+							<button class="navbar-toggle" type="button" data-toggle="collapse" data-target=".bs-navbar-collapse">
+								<span class="sr-only">Toggle navigation</span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+							</button>
+						{% endif %}
+					</div>
+				</div>
+				<!-- Barra de navegación -->
+				<nav class="collapse navbar-collapse bs-navbar-collapse navbar-right" role="navigation">
+					<ul class="nav navbar-nav contenido">
+						{% if user.is_authenticated  %}
+							<li>
+								<a href="cerrar_sesion">Cerrar sesión</a>
+							</li>
+							{% url 'app_gestion:menu_gestion_general' as menu_url %}
+							{% if request.path != menu_url%}
+								<li>	
+									<a href="menu_gestion_general">Inicio</a>
+								</li>
+								<li>
+									<a href="javascript:history.back()">Volver</a>
+								<li>
+							{% endif %}
+						{% endif %}
+					</ul>
+				</nav>
+			</div>
+		</header>
+
+		<!-- Contenido variable -->
+		{% block content %}
+		{% endblock %}
+
+		<!-- Pie de página -->
+		<section id="credits" class="text-center body_pie_navbar">
+			Copyright &copy; <a href="home">Institución Ejemplo</a>
+		</section>
+
+		<!-- Archivos .js -->
+		<script src='{% static "app_gestion/js/jquery.min.js" %}'></script>
+		<script src='{% static "app_gestion/js/bootstrap.min.js" %}'></script>
+		<script src='{% static "app_gestion/js/base.js"%}'></script>
+
+		<!-- Archivos .js extra -->
+		{% block extrajs%}
+		{% endblock%}
+		
+	</body>
+
+</html>

@@ -1,0 +1,47 @@
+{% extends "base_gestion.html"%}
+{% load static %}
+
+{% block content %}
+
+
+<!-- Submenu para todo el contenido editable de las noticias
+=============================================== -->
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 sol-sm-12 prueba">
+                <p></p>
+            </div>
+            <h1 class="prueba">Bienvenido a la subsección "Noticias"</h1>
+            <p>Aquí podrá cargar las noticias y las categorias para las mismas. Asegúrese de tener categorias creadas antes de crear alguna noticia.</p>
+        </div>
+        <!-- Cards con las opciones -->
+        <div class="row prueba">
+            <div class="col-md-4 card-body-panel-novedades">
+                <br>
+                <div class="img-thumbnail">
+                    <img src='{% static "app_gestion/images/imagen_logo.png"%}' alt="Logo Institución" class="imagen_panel">
+                </div>
+                <div class="prueba">
+                    <h2 class="titulo-card-edicion_v2">Categorias de las noticias</h2>
+                    <a href="listado_categorias_noticias" type="button" class="btn btn-danger-edicion">Ver más...</a>
+                    <div class="clearfix"></div>			
+                </div>
+            </div>
+            <div class="col-md-4 card-body-panel-novedades">
+                <br>
+                <div class="img-thumbnail">
+                    <img src='{% static "app_gestion/images/imagen_logo.png"%}' alt="Logo Institución" class="imagen_panel">
+                </div>
+                <div class="prueba">
+                    <h2 class="titulo-card-edicion_v2">Noticias</h2>
+                    <a href="listado_noticias" type="button" class="btn btn-danger-edicion">Ver más...</a>
+                    <div class="clearfix"></div>			
+                </div>
+            </div>		
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}

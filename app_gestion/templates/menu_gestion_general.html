@@ -1,0 +1,47 @@
+{% extends "base_gestion.html"%}
+{% load static %}
+
+{% block content %}
+
+
+<!-- Menú para todo el contenido editable exceptuando los usuarios
+=============================================== -->
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 sol-sm-12 prueba">
+                <p></p>
+            </div>
+            <h1 class="prueba">Bienvenido al Administrador de contenido</h1>
+            <p>Aquí podrá editar todo el contenido editable de la aplicación web exceptuando los usuarios. Seleccione la sección en la que quiere trabajar.</p>
+        </div>
+        <!-- Cards con las opciones -->
+        <div class="row prueba">
+            <div class="col-md-4 card-body-panel">
+                <br>
+                <div class="img-thumbnail">
+                    <img src='{% static "app_gestion/images/imagen_logo.png"%}' alt="Logo Institución" class="imagen_panel">
+                </div>
+                <div class="prueba">
+                    <h2 class="titulo-card-edicion">Nuestro Trabajo</h2>
+                    <a href="menu_nuestro_trabajo" type="button" class="btn btn-danger-edicion">Ver más...</a>
+                    <div class="clearfix"></div>			
+                </div>
+            </div>	
+            <div class="col-md-4 card-body-panel">
+                <br>
+                <div class="img-thumbnail">
+                    <img src='{% static "app_gestion/images/imagen_logo.png"%}' alt="Logo Institución" class="imagen_panel">
+                </div>
+                <div class="prueba">
+                    <h2 class="titulo-card-edicion">Novedades</h2>
+                    <a href="menu_novedades" type="button" class="btn btn-danger-edicion">Ver más...</a>
+                    <div class="clearfix"></div>			
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}

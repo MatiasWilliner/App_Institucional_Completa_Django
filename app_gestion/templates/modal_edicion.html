@@ -1,0 +1,25 @@
+<!-- Modal para la edición
+=============================================== -->
+<div class="modal-dialog" role="document">
+  <div class="modal-content">
+    <!-- Título -->
+    <div class="modal-header">
+      <h4 class="modal-title">{{titulo}}</h4>
+    </div>
+    <!-- Formulario -->
+    <div class="modal-body">
+      <form id="form_edicion" enctype="multipart/form-data">
+        {% csrf_token %} 
+        {{form.as_p}}
+      </form>
+    </div>
+    <!-- Botones -->
+    <div class="modal-footer">
+      <p>El símbolo "*" indica los campos que son obligatorios</p>
+      <button onclick="editar({{objeto.id}});" type="button" data-dismiss="modal" class="btn btn-primary">Actualizar</button>
+      <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+

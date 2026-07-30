@@ -1,0 +1,30 @@
+{% extends "admin/base.html" %}
+
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}">{{ site_header|default:_('Django administration') }}</a></div>
+{% if user.is_anonymous %}
+  {% include "admin/color_theme_toggle.html" %}
+{% endif %}
+{% endblock %}
+
+{% block nav-global %}{% endblock %}
+
+{% block extrahead %}
+    {{ block.super }}
+    {% if extra_css %}
+        {% for cssfile in extra_css %}
+            <link rel="stylesheet" type="text/css" href="{% static cssfile %}">
+        {% endfor %}
+        <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
+    {% endif %}
+{% endblock %}
+
+
+<!-- Plantilla que extiende la plantilla base del panel de administración de Django
+y reemplaza a la plantilla base_site que equivale al index del mismo. Se coloca en el lugar actual, 
+porque no funciona si se lo coloca dentro de una app como las demás templates o los statics.
+Los estilos del panel si se pueden poner dentro de alguna app en la zona de statics. -->

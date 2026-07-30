@@ -1,0 +1,154 @@
+/* ------------------------------------- Estilos Django Admin  ------------------------------------- */
+
+
+/* Página del Index */
+
+#content-related{
+	display: none !important;
+}
+h1{
+	font-family: 'Roboto';
+}
+.colMS {
+    margin-right: auto !important;
+}
+.dashboard #content {
+    width: auto !important;
+}
+/* Encabezado */
+#site-name a:link{
+	font-family: 'Roboto';
+	color: #ffffff;
+}
+#header{
+	background-color: #0D1B2A;
+}
+#user-tools{
+	color: #ffffff;
+	font-family: 'Roboto';
+}
+html[data-theme="auto"] .theme-toggle svg.theme-icon-when-auto {
+    display: none !important;
+}
+#user-tools a[href$="password_change/"] { 
+	display: none; 
+}
+/* Tabla de opciones */
+a.section:link{
+	font-family: 'Roboto';
+}
+th#auth-user a:link{
+	color:#000000;
+	font-family: 'Roboto';
+}
+td a.addlink{
+	color: #000000;
+	font-family: 'Roboto';
+}
+td a.changelink{
+	color: #000000;
+	font-family: 'Roboto';
+}
+
+
+/* Página del formulario de edición */
+
+h2{
+	font-family: 'Roboto';
+	margin-bottom: 5%;
+}
+fieldset .fieldset-heading{
+	font-family: 'Roboto';
+	background-color: #1B4F72;
+	margin-bottom:2%
+}
+.required label, label.required{
+	font-weight:normal
+}
+.aligned label{
+	color: #000000;
+	font-family: 'Roboto';
+}
+#id_password p{
+  display: none;
+}
+#id_password p:has(a[href$="password/"]) {
+	display: block !important;
+}
+
+
+/* Página de la tabla */
+
+#container > .main {
+    display: flex;
+    flex: 1 0 auto;
+    justify-content: space-around;
+    align-items: stretch;
+    flex-wrap: wrap;
+}
+.historylink{
+	display: none !important;
+}
+#nav-filter{
+	display: none !important;
+}
+/* Botón agregar */
+.theme-toggle svg.theme-icon-when-auto, .theme-toggle svg.theme-icon-when-dark, .theme-toggle svg.theme-icon-when-light{
+	fill: var(--header-link-color);
+    color:  #0D1B2A;
+}
+.object-tools a:link, .object-tools a:visited{
+    color: var(--object-tools-fg);
+	background-color: #1B4F72;
+	font-family: 'Roboto';
+}
+/* Ruta */
+div.breadcrumbs{
+	background-color:#1B4F72;
+	font-family: 'Roboto';
+}
+/* Barra lateral */
+#nav-sidebar .module td{
+	display: none;
+}
+#nav-sidebar .current-model{
+	background-color: #ffffff;
+	display: none;
+}
+#nav-sidebar{
+	display: none;
+}
+#toggle-nav-sidebar{
+	display: none;
+}
+/* Tabla */
+table thead th .text a{
+	font-family: 'roboto';
+	color: #000000;
+}
+th.field-username a{
+	color: #000000;
+	font-family: 'Roboto';
+}
+td.field-email{
+	color: #000000;
+	font-family: 'Roboto';
+}
+
+
+/* Página del logout */
+
+#content p { 
+	display: none;
+}
+#content p:has(a[href$="admin/"]) {
+	display: block !important;
+	text-align: center;
+	font-family: 'Roboto'; 
+	color: #0D1B2A;
+}
+#content h1{ 
+	text-align: center; 
+	color: black;
+	font-family: 'Roboto';
+}

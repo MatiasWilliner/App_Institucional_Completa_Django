@@ -1,0 +1,145 @@
+{% extends "base_principal.html"%}
+{% load static %}
+
+{% block content %}
+
+<!-- Descripción de la institución
+================================================== -->
+<section class="section">
+	<div class="container">
+		<div class="row">
+			<div class="card">
+				<div class="card-header-inicio">
+				<p class="card-titulo-inicio">Intitución Ejemplo</p>
+				</div>
+				<div class="card-body">
+					<br>
+					<div class="row container">
+						<div class="col-md-2">
+						</div>
+						<div class="col-md-4 centrar">
+							<br><br><br>
+							<img src='{% static "app_principal/images/imagen_home_ejemplo.png"%}' alt=" Imagen de ejemplo" class="img-home" style="cursor: pointer;">
+							<br><br><br>
+						</div>
+						<div class="col-md-4 centrar">
+							<p class="card-text">Esta es una descripción de ejemplo utilizada como contenido de demostración. 
+								Permite visualizar el diseño y la distribución de la información dentro de la aplicación web 
+								hasta que se incorpore el contenido definitivo.</p>
+							<p class="card-text">El contenido mostrado en esta sección es completamente ficticio y 
+								puede reemplazarse por información real en cualquier momento.</p>
+						</div>
+						<div class="col-md-2"></div>
+					</div>
+					<br>
+				</div>
+			</div>
+		</div>
+	</div>
+	<br>
+</section>
+
+<!-- Preguntas y eventos
+================================================== -->
+<section class="section">
+	<div class="container">
+		<div class="row">
+
+
+			<div class="col-md-8">
+				<div class="panel-group">
+					<div class="panel panel-default">
+						<div class="panel-heading" data-toggle="collapse" data-parent="#accordion" href="#collapseOneq">
+							<h4 class="panel-title">Pregunta 1</h4>
+							<i class="bi bi-chevron-down toggle-icon"></i> <!-- Icono de Bootstrap (permanece fijo) -->
+						</div>
+						<div id="collapseOneq" class="panel-collapse collapse textcollapse">
+							<div class="panel-body">
+								Respuesta 1
+							</div>
+						</div>
+					</div>
+					<div class="panel panel-default">
+						<div class="panel-heading" data-toggle="collapse" data-parent="#accordion" href="#collapseTwoq">
+							<h4 class="panel-title">Pregunta 2</h4>
+							<i class="bi bi-chevron-down toggle-icon"></i> <!-- Icono de Bootstrap (permanece fijo) -->
+						</div>
+						<div id="collapseTwoq" class="panel-collapse collapse textcollapse">
+							<div class="panel-body">
+								Respuesta 2
+							</div>
+						</div>
+					</div>
+					<div class="panel panel-default">
+						<div class="panel-heading" data-toggle="collapse" data-parent="#accordion" href="#collapseThreeq">
+							<h4 class="panel-title">Pregunta 3</h4>
+							<i class="bi bi-chevron-down toggle-icon"></i> <!-- Icono de Bootstrap (permanece fijo) -->
+						</div>
+						<div id="collapseThreeq" class="panel-collapse collapse textcollapse">
+							<div class="panel-body">
+								Respuesta 3
+							</div>
+						</div>
+					</div>
+					<div class="panel panel-default">
+						<div class="panel-heading" data-toggle="collapse" data-parent="#accordion" href="#collapseFourq">
+							<h4 class="panel-title">Pregunta 4</h4>
+							<i class="bi bi-chevron-down toggle-icon"></i> <!-- Icono de Bootstrap (permanece fijo) -->
+						</div>
+						<div id="collapseFourq" class="panel-collapse collapse textcollapse">
+							<div class="panel-body">
+								Respuesta 4
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+			<div class="col-md-4">
+				<div class="card">
+					<div class="card-header-eventos">
+					  <p class="card-titulo-eventos">Eventos</p>
+					</div>
+					<div class="card-body-eventos">
+						<br>
+						{% if eventos %}
+							<div class="timeline_eventos">
+								{% for evento in eventos %}
+									<div class="container_timeline_eventos right_eventos">
+									<div class="content_timeline_eventos">
+										<h2 class="h2_eventos">{{evento.fecha}}</h2>
+										<a href="">
+											<p class="p_timeline_eventos">{{evento.titulo}}</p>
+										</a>
+									</div>
+									</div>
+								{% endfor %}
+							</div>
+							<br>
+							<div class="row">
+								<div class="col-md-12 centrar">
+									<a class="btn btn-eventos card-eventos" href="eventos">Ver más</a>
+								</div>
+							</div>
+							<br>
+						{% else %}
+							<div class="row">
+								<div class="col-md-12 centrar">
+									<h2 class="h2_eventos">No hay eventos cargados</h2>
+								</div>
+							</div>
+						{% endif %}
+						
+					</div>
+				</div>
+			</div>
+
+
+		</div>
+	</div>
+	<br>
+</section>
+
+
+{% endblock %}

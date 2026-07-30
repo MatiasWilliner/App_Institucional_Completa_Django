@@ -1,0 +1,72 @@
+{% extends "base_gestion.html"%}
+{% load static %}
+
+{% block extracss%}
+	<link rel="stylesheet" href='{% static "app_gestion\css\datatables.min.css" %}'>
+{% endblock%}
+
+{% block content %}
+
+
+<!-- Lugar donde se carga la alerta 
+=============================================== -->
+<div id="mensaje-alerta" class="mt-3"></div>
+
+<!-- Tabla con las noticias
+=============================================== -->
+<div>
+	<div id="contenedor-tabla">
+  		<div class="p-3 table-responsive">
+			<!-- Título y botón de cargar  -->
+			<h2 class="prueba titulo-abm">Noticias</h2>
+			<div class="row">
+				<div class="col-sm-12 alineado-btn-cargar">
+					<button class="btn btn-accion" onclick="abrirModalCreacion('{% url 'app_gestion:crear_noticia' %}');">
+					<i class="bi bi-plus-circle"></i> Registrar</button>
+				</div>
+			</div>
+			<br>
+			<!-- Estructura de la tabla  -->
+			<table id="tabla_noticias" class="table table-sm table-striped table-hover mt-4">
+				<thead class="table-dark">
+					<tr>
+						<th scope="col"><h4>Título</h4></th>
+						<th scope="col"><h4>Descripción</h4></th>
+						<th scope="col"><h4>Categoría</h4></th>
+                		<th scope="col"><h4>Fecha</h4></th>
+						<th scope="col"><h4>Imagen</h4></th>
+						<th scope="col"></th>
+					</tr>
+				</thead>
+				<tbody>
+					<!-- Lugar donde se ve el contenido mediante AJAX -->
+				</tbody>
+			</table>
+			<br>
+		</div>
+	</div>
+</div>
+
+<!-- Modal para la creación 
+=============================================== -->
+<div class="modal fade" id="modal-creacion" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
+</div>
+
+<!-- Modal para la edición 
+=============================================== -->
+<div class="modal fade" id="modal-edicion" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
+</div>
+
+<!-- Modal para la eliminación 
+=============================================== -->
+<div class="modal fade" id="modal-eliminacion" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
+</div>
+
+
+{% endblock %}
+
+{% block extrajs%}
+	<script src='{% static "app_gestion/js/datatables.min.js"%}'></script>
+	<script src='{% static "app_gestion/js/novedades/noticias.js"%}'></script>
+{% endblock%}
+
