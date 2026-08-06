@@ -8,7 +8,7 @@ from PIL import Image
 from io import BytesIO
 from PIL import features
 
-from .models import Noticia, CategoriaNoticia, Evento, CategoriaEvento, Taller, Area
+from .models import Noticia, CategoriaNoticia, Evento, CategoriaEvento, Taller, Area, ImagenExtra
 
 
 ####################################################### Formularios para la sección Nuestro Trabajo #######################################################
@@ -69,7 +69,7 @@ class FormularioTaller(ModelForm):
         #indicar el modelo del cual se quiere crear un formulario
         model=Taller
         # indicar los campos que debe tener el formulario
-        fields=['titulo','descripcion','imagen']
+        fields=['titulo','descripcion','formulario','imagen']
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args,**kwargs)
@@ -77,8 +77,60 @@ class FormularioTaller(ModelForm):
         self.fields['titulo'].widget.attrs.update({'class': 'form-control', 'placeholder': ' Escriba el título del taller'})
         self.fields['descripcion'].label='Descripción del taller*'
         self.fields['descripcion'].widget.attrs.update({'class': 'form-control', 'placeholder': ' Escriba una breve descripción del taller'})
+        self.fields['formulario'].label='Fromulario de inscripción'
+        self.fields['formulario'].widget.attrs.update({'class': 'form-control', 'placeholder': ' Escriba el título del taller'})
         self.fields['imagen'].label='Imagen*'
         self.fields['imagen'].widget.attrs.update({'class': 'form-control'})
+
+    def clean_imagen(self):
+        imagen = self.files.get('imagen')
+        if imagen:
+            ext_permitidas = ['.jpg', '.jpeg', '.png', '.webp']
+            if not any(imagen.name.lower().endswith(ext) for ext in ext_permitidas):
+                raise forms.ValidationError("Solo se permiten imágenes en formato JPG, PNG o WebP.")
+            
+            img = Image.open(imagen)
+
+            if img.mode not in ("RGB", "RGBA"):
+                img = img.convert("RGBA")
+
+            if img.width > 1200:
+                img.thumbnail((1200, 1200))
+
+            print(features.check("webp"))
+            buffer = BytesIO()
+            img.save(buffer, format='WEBP', quality=75, method=6)
+
+            buffer.seek(0)
+
+            # Crear archivo Django válido
+            imagen_optimizada = InMemoryUploadedFile(
+                buffer,              # archivo en memoria
+                'ImageField',        # nombre del campo (puede ser cualquiera)
+                'temp.webp',        # nombre del archivo
+                'image/webp',        # tipo MIME
+                buffer.getbuffer().nbytes,  # tamaño
+                None
+            )
+            return imagen_optimizada
+        return self.instance.imagen 
+
+# Formulario para Imágenes extra del taller
+class FormularioImagenExtra(ModelForm):
+    class Meta:
+        #indicar el modelo del cual se quiere crear un formulario
+        model=ImagenExtra
+        # indicar los campos que debe tener el formulario
+        fields=['titulo','direccion','taller']
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args,**kwargs)
+        self.fields['titulo'].label='Título de la imagen*'
+        self.fields['titulo'].widget.attrs.update({'class': 'form-control', 'placeholder': ' Escriba el título de la imagen'})
+        self.fields['direccion'].label='Imagen*'
+        self.fields['direccion'].widget.attrs.update({'class': 'form-control',})
+        self.fields['taller'].label='Nombre del taller'
+        self.fields['taller'].widget.attrs.update({'class': 'form-control',})
 
     def clean_imagen(self):
         imagen = self.files.get('imagen')

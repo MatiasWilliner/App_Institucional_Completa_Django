@@ -3,6 +3,10 @@
 
 {% block titulo%}Eventos{%endblock%}
 
+{% block extracss%}
+	<link rel='stylesheet' href='{% static "app_principal/css/fullcalendar.min.css" %}'/>
+{% endblock%}
+
 {% block content %}
 
 
@@ -66,5 +70,20 @@
 	</div>
 </section>
 
+<!-- Calendario de eventos
+================================================== -->
+<section class="section">
+	<div class="container">
+		<!-- Calendario -->
+		<div id="calendar"></div>
+	</div>
+    <br>
+</section>
+
 
 {% endblock %}
+
+{% block extrajs%}
+	<script src='{% static "app_principal/js/eventos_visitantes.js"%}'></script>
+	<script src='{% static "app_principal/js/fullcalendar.min.js"%}'></script>
+{% endblock%}

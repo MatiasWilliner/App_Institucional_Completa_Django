@@ -1,0 +1,47 @@
+{% extends "base_gestion.html"%}
+{% load static %}
+
+{% block content %}
+
+
+<!-- Menú para todo el contenido editable de nuestro trabajo
+=============================================== -->
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 sol-sm-12 prueba">
+                <p></p>
+            </div>
+            <h2 class="prueba">Bienvenido a la subsección "Talleres"</h2>
+            <p>Aquí podrá cargar los talleres y las imágenes para los mismos. Asegúrese de tener talleres creados antes de cargar alguna imagen.</p>
+        </div>
+        <!-- Cards con las opciones -->
+        <div class="row prueba">
+            <div class="col-md-4 card-body-panel-nuestro-trabajo">
+                <br>
+                <div class="img-thumbnail">
+                    <img src='{% static "app_gestion/images/imagen_logo.png"%}' alt="Logo Institución" class="imagen_panel">
+                </div>
+                <div class="prueba">
+                    <h2 class="titulo-card-edicion_v2">Talleres</h2>
+                    <a href="listado_talleres" type="button" class="btn btn-danger-edicion">Ver más...</a>
+                    <div class="clearfix"></div>			
+                </div>
+            </div>	
+            <div class="col-md-4 card-body-panel-nuestro-trabajo">
+                <br>
+                <div class="img-thumbnail">
+                    <img src='{% static "app_gestion/images/imagen_logo.png"%}' alt="Logo Institución" class="imagen_panel">
+                </div>
+                <div class="prueba">
+                    <h2 class="titulo-card-edicion_v2">Imágenes extras</h2>
+                    <a href="listado_imagenes" type="button" class="btn btn-danger-edicion">Ver más...</a>
+                    <div class="clearfix"></div>			
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}

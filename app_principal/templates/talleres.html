@@ -9,13 +9,19 @@
 <!-- Listado de talleres
 ================================================== -->
 <section class="section">
-	<nav class="navbar navbar-inverse nav-filtros">
+	<nav class="navbar navbar-inverse nav-filtros-areas">
 		<div class="container-fluid">
 			<div class="navbar-header-filtros">
-				<h1 class="navbar-brand-noticias p-filtros navbar-brand-filtros">Nuestros talleres</h1>
+				<h1 class="navbar-brand-areas p-filtros navbar-brand-filtros">Nuestros talleres</h1>
 			</div>
 		</div>
 	</nav>
+</section>
+
+<section class="section">
+	<!-- Cards de talleres -->
+	<div id="contenedor-talleres" class="container">
+	</div>
 </section>
 
 <!-- Paginación -->
@@ -25,9 +31,9 @@
 	<div class="col-md-4">
 		<div class="mejora-paginacion">
 			<div class="pagination btn-group" role="group" aria-label="Basic example">
-				<button id="prev-page" type="button" class="btn btn-noticias">Anterior</button>
-				<button id="pagina-actual" type="button" class="btn btn-noticias disabled">1</button>
-				<button id="next-page" type="button" class="btn btn-noticias">Siguiente</button>
+				<button id="prev-page" type="button" class="btn btn-areas">Anterior</button>
+				<button id="pagina-actual" type="button" class="btn btn-areas disabled">1</button>
+				<button id="next-page" type="button" class="btn btn-areas">Siguiente</button>
 			</div>
 		</div>
 	</div>
@@ -37,3 +43,7 @@
 
 
 {% endblock %}
+
+{% block extrajs%}
+	<script src='{% static "app_principal/js/talleres_visitantes.js"%}'></script>
+{% endblock%}

@@ -83,7 +83,16 @@ class Taller(models.Model):
     titulo=models.CharField(max_length=500)
     descripcion=models.TextField()
     imagen=models.ImageField(upload_to='taller/')
+    formulario=models.URLField(null=True, blank=True)
+    def __str__(self):
+        return self.titulo
 
+# Modelo Imagen extra del taller
+class ImagenExtra(models.Model):
+    titulo=models.CharField(max_length=500)
+    direccion=models.ImageField(upload_to='taller/imagenes_extra/')
+    taller=models.ForeignKey(Taller, models.SET_NULL, null=True, blank=True)
+    
 # Modelo Área
 class Area(models.Model):
     nombre=models.CharField(max_length=500)

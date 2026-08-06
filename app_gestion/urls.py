@@ -15,6 +15,7 @@ urlpatterns = [
     path('menu_nuestro_trabajo', views.menu_nuestro_trabajo, name='menu_nuestro_trabajo'),
     path('submenu_eventos',views.submenu_eventos,name='sumenu_eventos'),
     path('submenu_noticias',views.submenu_noticias,name='submenu_noticias'),
+    path('submenu_talleres',views.submenu_talleres,name='submenu_talleres'),
 
     path('listado_categorias_noticias',views.visualizar_listado_categorias_noticias, name='listado_categorias_noticias'),
     path('listado_categorias_noticias_ajax',views.visualizar_listado_categorias_noticias_ajax, name='listado_categorias_noticias_ajax'),
@@ -51,6 +52,13 @@ urlpatterns = [
     path('crear_taller',views.crear_taller, name='crear_taller'),
     path('editar_taller/<int:id>',views.editar_taller, name='editar_taller'),
     path('eliminar_taller/<int:id>',views.eliminar_taller, name='eliminar_taller'),
+
+    path('listado_imagenes',views.visualizar_listado_imagenes, name='listado_imagenes'),
+    path('listado_imagenes_ajax',views.visualizar_listado_imagenes_ajax, name='listado_imagenes_ajax'),
+    path('crear_imagen',views.crear_imagen, name='crear_imagen'),
+    path('editar_imagen/<int:id>',views.editar_imagen, name='editar_imagen'),
+    path('eliminar_imagen/<int:id>',views.eliminar_imagen, name='eliminar_imagen'),
+    
 ]
 
 if settings.DEBUG:

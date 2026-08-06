@@ -7,8 +7,8 @@ from django.contrib import messages
 from django.urls import reverse
 import os
 
-from .models import CategoriaNoticia, Noticia, CategoriaEvento, Evento, Area, Taller
-from .forms import FormularioCategoriaNoticia, FormularioNoticia, FormularioCategoriaEvento, FormularioEvento, FormularioArea, FormularioTaller
+from .models import CategoriaNoticia, Noticia, CategoriaEvento, Evento, Area, Taller, ImagenExtra
+from .forms import FormularioCategoriaNoticia, FormularioNoticia, FormularioCategoriaEvento, FormularioEvento, FormularioArea, FormularioTaller, FormularioImagenExtra
 
 
 
@@ -62,12 +62,17 @@ def menu_nuestro_trabajo(request):
 def menu_novedades(request):
     return render(request, "novedades/menu_novedades.html",{})
 
-# Vista que al elegir la card novedades lleva al menú de dicha sección
+# Vista que al elegir la card talleres lleva al submenú de dicha sección
+@login_required(redirect_field_name=None)
+def submenu_talleres(request):
+    return render(request, "nuestro_trabajo/submenu_talleres.html",{})
+
+# Vista que al elegir la card eventos lleva al submenú de dicha sección
 @login_required(redirect_field_name=None)
 def submenu_eventos(request):
     return render(request, "novedades/submenu_eventos.html",{})
 
-# Vista que al elegir la card novedades lleva al menú de dicha sección
+# Vista que al elegir la card noticias lleva al submenú de dicha sección
 @login_required(redirect_field_name=None)
 def submenu_noticias(request):
     return render(request, "novedades/submenu_noticias.html",{})
@@ -594,7 +599,7 @@ def editar_area(request, id):
     try:
         area = get_object_or_404(Area, id=id)
     except Exception as e:
-        return JsonResponse({'success': False, 'mensaje': f'Error al buscar la imagen: {str(e)}'}, status=404)
+        return JsonResponse({'success': False, 'mensaje': f'Error al buscar el área: {str(e)}'}, status=404)
     
     if request.method=='POST':
         imagen_anterior = area.imagen.path if area.imagen else None
@@ -636,7 +641,7 @@ def eliminar_area(request, id):
     try:
         area = get_object_or_404(Area, id=id)
     except Exception as e:
-        return JsonResponse({'success': False, 'mensaje': f'Error al buscar la imagen: {str(e)}'}, status=404)
+        return JsonResponse({'success': False, 'mensaje': f'Error al buscar el área: {str(e)}'}, status=404)
     
     if request.method == 'POST':
         try:
@@ -717,7 +722,7 @@ def editar_taller(request, id):
     try:
         taller = get_object_or_404(Taller, id=id)
     except Exception as e:
-        return JsonResponse({'success': False, 'mensaje': f'Error al buscar la imagen: {str(e)}'}, status=404)
+        return JsonResponse({'success': False, 'mensaje': f'Error al buscar el taller: {str(e)}'}, status=404)
     
     if request.method=='POST':
         imagen_anterior = taller.imagen.path if taller.imagen else None
@@ -759,7 +764,7 @@ def eliminar_taller(request, id):
     try:
         taller = get_object_or_404(Taller, id=id)
     except Exception as e:
-        return JsonResponse({'success': False, 'mensaje': f'Error al buscar la imagen: {str(e)}'}, status=404)
+        return JsonResponse({'success': False, 'mensaje': f'Error al buscar el taller: {str(e)}'}, status=404)
     
     if request.method == 'POST':
         try:
@@ -779,3 +784,127 @@ def eliminar_taller(request, id):
         except Exception as e:
             return JsonResponse({'success': False, 'mensaje': f'Error al cargar el formulario de eliminación: {str(e)}'})
 
+
+## CRUD Imágenes extra
+
+# Vista para la tabla de imágenes extra
+@login_required
+def visualizar_listado_imagenes(request):
+
+    # Petición normal: devolver plantilla HTML
+    imagenes = ImagenExtra.objects.all()
+    form = FormularioImagenExtra()
+    return render(request, "nuestro_trabajo/abm_imagenes.html", {
+        'form': form,
+        'imagenes': imagenes
+    })
+
+# Vista para la tabla imágenes usando ajax
+@login_required
+def visualizar_listado_imagenes_ajax(request):
+    imagenes = ImagenExtra.objects.all()
+    data = []
+    for imagen in imagenes:
+        data.append({
+            'pk': imagen.pk,
+            'titulo': imagen.titulo,
+            'taller': imagen.taller.titulo if imagen.taller else "Sin evento",
+            'imagen_url': imagen.direccion.url if imagen.direccion else "",
+        })
+    return JsonResponse(data, safe=False)
+
+# Vista para cargar una imagen
+@login_required
+def crear_imagen(request):
+    if request.method == 'POST':
+        form = FormularioImagenExtra(request.POST, request.FILES)
+        if form.is_valid():
+            try:
+                imagen = form.save(commit=False)
+                direccion = form.cleaned_data.get('direccion')
+                if direccion:
+                    imagen.direccion = None
+                    imagen.save()
+                    nuevo_nombre = f"imagen_{imagen.id}.webp"
+                    direccion.name = nuevo_nombre
+                    imagen.direccion = direccion
+                imagen.save()
+                return JsonResponse({'success': True, 'mensaje': 'Imagen cargada con éxito.'})
+            except Exception as e:
+                return JsonResponse({'success': False, 'mensaje': f'Error al cargar la imagen: {str(e)}'})
+        else:
+            return JsonResponse({'success': False, 'mensaje': 'No se pudo cargar la imagen. Complete todos los campos correctamente'})
+    else:
+        try:
+            form = FormularioImagenExtra()
+            return render(request, 'modal_creacion.html', {'form': form, 'titulo': 'Cargar imagen','action_url': reverse('app_gestion:crear_imagen')})
+        except Exception as e:
+            return JsonResponse({'success': False, 'mensaje': f'Error al cargar el formulario de creación: {str(e)}'})         
+
+# Vista para editar una imagen
+@login_required
+def editar_imagen(request, id):
+    try:
+        imagen = get_object_or_404(ImagenExtra, id=id)
+    except Exception as e:
+        return JsonResponse({'success': False, 'mensaje': f'Error al buscar la imagen: {str(e)}'}, status=404)
+    
+    if request.method=='POST':
+        archivo_anterior = imagen.direccion.path if imagen.direccion else None
+        archivo_nuevo = request.FILES.get('direccion')
+        form=FormularioImagenExtra(request.POST, request.FILES, instance=imagen)
+        if form.is_valid():
+            imagen = form.save(commit=False)
+            if archivo_nuevo:
+                archivo_nuevo = form.cleaned_data.get('direccion')
+                # Eliminar imagen anterior si existe físicamente
+                if archivo_anterior and os.path.exists(archivo_anterior):
+                    try:
+                        os.remove(archivo_anterior)
+                    except Exception:
+                        return JsonResponse({'success': False, 'mensaje': 'Error al eliminar la imagen anterior'})
+
+                # Guardar la nueva imagen con nombre personalizado
+                archivo_nuevo.name = f"imagen_{imagen.id}.webp"
+                imagen.direccion = archivo_nuevo
+
+            imagen.save()
+            return JsonResponse({'success': True, 'mensaje': 'Imagen modificado con éxito.'})
+        else:
+            return JsonResponse({'success': False, 'mensaje': 'No se pudo actualizar la imagen. Asegúrece de colocar valores válidos'})
+    else:
+        try:
+            form = FormularioImagenExtra(instance=imagen)
+            return render(request, 'modal_edicion.html', {
+                'objeto':imagen,
+                'form': form,
+                'titulo': 'Editar Imagen'
+            })
+        except Exception as e:
+            return JsonResponse({'success': False, 'mensaje': f'Error al cargar el formulario de edición: {str(e)}'})
+        
+# Vista para eliminar una imagen
+@login_required
+def eliminar_imagen(request, id):
+    try:
+        imagen = get_object_or_404(ImagenExtra, id=id)
+    except Exception as e:
+        return JsonResponse({'success': False, 'mensaje': f'Error al buscar la imagen: {str(e)}'}, status=404)
+    
+    if request.method == 'POST':
+        try:
+            if imagen.direccion and os.path.isfile(imagen.direccion.path):
+                os.remove(imagen.direccion.path)
+            imagen.delete()
+            return JsonResponse({'success': True, 'mensaje': 'Imagen eliminada con éxito.'})
+        except Exception as e:
+            return JsonResponse({'success': False, 'mensaje': f'Error al eliminar la imagen del sistema: {str(e)}'})
+    else:
+        try:
+            return render(request, 'modal_eliminacion.html', {
+                'objeto': imagen,
+                'form': FormularioImagenExtra(instance=imagen),
+                'titulo': 'Eliminar imagen',
+            })
+        except Exception as e:
+            return JsonResponse({'success': False, 'mensaje': f'Error al cargar el formulario de eliminación: {str(e)}'})

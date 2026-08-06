@@ -1,0 +1,40 @@
+{% extends "base_principal.html"%}
+{% load static %}
+
+{% block titulo%}Detalle noticia{%endblock%}
+
+{% block content %}
+
+
+<!-- Detalle de la noticia seleccionada
+================================================== -->
+<section class="section">
+	<div class="container">
+		<!-- Contenido de la noticia -->
+		<div class="row">
+			{% if noticia.categoria %}
+				<p class="badge badge-detalle-noticias" style="background-color: {{noticia.categoria.color}};">{{noticia.categoria.descripcion}}</p>
+			{% else %}
+				<p class="badge badge-detalle-noticias">Sin categoria</p>
+			{% endif %}
+			<p class="titulo-noticia">{{noticia.titulo}}</p>
+			<p class="subtitulo-noticia">{{noticia.fecha}}</p>
+			<br>
+			<div class="centrar-imagen-noticia">
+				<img class="imagen-detalle-noticia" src="{{noticia.imagen.url}}" alt="Imagen de la noticia">
+			</div>
+			<br>
+			<div class="cuerpo-noticia">{{noticia.descripcion|linebreaks}}</div>
+			<br>
+			{% if noticia.direccion %}
+				<div class="row centrar">
+                    <a href="{{noticia.direccion}}" class="btn btn-noticias">¡Más info!</a>
+                </div>
+				<br>
+			{% endif %}
+		</div>
+	</div>
+</section>
+
+
+{% endblock %}

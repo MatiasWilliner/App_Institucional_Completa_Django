@@ -17,6 +17,185 @@
 		</div>
 	</nav>
 </section>
+<section class="section body-imagen-texto">
+	<div class="container">
+		<!-- Noticias de portada -->
+		<div class="row">
+			{% if noticias|length == 3 %}
+				<div class="col-md-8">
+					<a href="/detalle_noticia/{{noticias.0.pk}}">
+						<div class="container-imagen-texto container-imagen-grande">
+							{% if noticias.0.imagen %}
+								<img class="imagen-grande" src='{{noticias.0.imagen.url}}' alt="Imagen de la noticia">
+							{% else %}
+								<img class="imagen-grande" src='{% static "app_principal/images/imagen_default_fondo_oscuro.png"%}' alt="Imagen de la noticia">
+							{% endif %}
+							<div class="content-imagen-texto content-imagen-grande imagen-texto-principal ">
+								{% if noticias.0.categoria %}
+									<p class="imagen-categoria" style="background-color: {{ noticias.0.categoria.color }};">{{noticias.0.categoria}}</p>
+								{% else %}
+									<p class="imagen-categoria">Sin categoría</p>
+								{% endif %}
+								{% if noticias.0.titulo|length <= 100 %}
+									<p class="imagen-texto-grande">{{noticias.0.titulo}}</p>
+								{% else %}
+									<p class="imagen-texto-grande">{{noticias.0.titulo|slice:":100" }}...</p>
+								{% endif %}
+								{% if noticias.0.descripcion|length <= 100 %}
+									<p class="imagen-texto-chica">{{noticias.0.descripcion}}</p>
+								{% else %}
+									<p class="imagen-texto-chica">{{noticias.0.descripcion|slice:":100" }}...</p>
+								{% endif %}
+							</div>
+						</div>
+					</a>
+				</div>
+				<div class="col-md-4">
+					<a href="/detalle_noticia/{{noticias.1.pk}}">
+						<div class="container-imagen-texto">
+							{% if noticias.1.imagen %}
+								<img class="imagen-chica" src='{{noticias.1.imagen.url}}' alt="Imagen de la noticia">
+							{% else %}
+								<img class="imagen-chica" src='{% static "app_principal/images/imagen_default_fondo_oscuro.png"%}' alt="Imagen de la noticia">
+							{% endif %}
+							<div class="content-imagen-texto">
+								{% if noticias.1.categoria %}
+									<p class="imagen-categoria" style="background-color: {{ noticias.1.categoria.color }};">{{noticias.1.categoria}}</p>
+								{% else %}
+									<p class="imagen-categoria">Sin categoría</p>
+								{% endif %}
+								{% if noticias.1.titulo|length <= 80 %}
+									<p class="imagen-texto-grande">{{noticias.1.titulo}}</p>
+								{% else %}
+									<p class="imagen-texto-grande">{{noticias.1.titulo|slice:":80" }}...</p>
+								{% endif %}
+							</div>
+						</div>
+					</a>
+					<br>
+					<a href="/detalle_noticia/{{noticias.2.pk}}">
+						<div class="container-imagen-texto">
+							{% if noticias.2.imagen %}
+								<img class="imagen-chica" src='{{noticias.2.imagen.url}}' alt="Imagen de la noticia">
+							{% else %}
+								<img class="imagen-chica" src='{% static "app_principal/images/imagen_default_fondo_oscuro.png"%}' alt="Imagen de la noticia">
+							{% endif %}
+							<div class="content-imagen-texto">
+								{% if noticias.2.categoria %}
+									<p class="imagen-categoria" style="background-color: {{ noticias.2.categoria.color }};">{{noticias.2.categoria}}</p>
+								{% else %}
+									<p class="imagen-categoria">Sin categoría</p>
+								{% endif %}
+								{% if noticias.2.titulo|length <= 80 %}
+									<p class="imagen-texto-grande">{{noticias.2.titulo}}</p>
+								{% else %}
+									<p class="imagen-texto-grande">{{noticias.2.titulo|slice:":80" }}...</p>
+								{% endif %}
+							</div>
+						</div>
+					</a>
+				</div>
+			{% elif noticias|length == 2 %}
+				<div class="col-md-6">
+					<a href="/detalle_noticia/{{noticias.0.pk}}">
+						<div class="container-imagen-texto container-imagen-grande container-imagen-doble">
+							{% if noticias.0.imagen %}
+								<img class="imagen-doble" src='{{noticias.0.imagen.url}}' alt="Imagen de la noticia">
+							{% else %}
+								<img class="imagen-doble" src='{% static "app_principal/images/imagen_default_fondo_oscuro.png"%}' alt="Imagen de la noticia">
+							{% endif %}
+							<div class="content-imagen-texto imagen-doble-texto">
+								{% if noticias.0.categoria %}
+									<p class="imagen-categoria" style="background-color: {{ noticias.0.categoria.color }};">{{noticias.0.categoria}}</p>
+								{% else %}
+									<p class="imagen-categoria">Sin categoría</p>
+								{% endif %}
+								{% if noticias.0.titulo|length <= 100 %}
+									<p class="imagen-texto-grande-doble">{{noticias.0.titulo}}</p>
+								{% else %}
+									<p class="imagen-texto-grande-doble">{{noticias.0.titulo|slice:":100" }}...</p>
+								{% endif %}
+								{% if noticias.0.descripcion|length <= 100 %}
+									<p class="imagen-texto-chica-doble">{{noticias.0.descripcion}}</p>
+								{% else %}
+									<p class="imagen-texto-chica-doble">{{noticias.0.descripcion|slice:":100" }}...</p>
+								{% endif %}
+							</div>
+						</div>
+					</a>
+				</div>
+				<div class="col-md-6">
+					<a href="/detalle_noticia/{{noticias.1.pk}}">
+						<div class="container-imagen-texto container-imagen-grande container-imagen-doble">
+							{% if noticias.1.imagen %}
+								<img class="imagen-doble" src='{{noticias.1.imagen.url}}' alt="Imagen de la noticia">
+							{% else %}
+								<img class="imagen-doble" src='{% static "app_principal/images/imagen_default_fondo_oscuro.png"%}' alt="Imagen de la noticia">
+							{% endif %}
+							<div class="content-imagen-texto imagen-doble-texto">
+								{% if noticias.1.categoria %}
+									<p class="imagen-categoria" style="background-color: {{ noticias.1.categoria.color }};">{{noticias.1.categoria}}</p>
+								{% else %}
+									<p class="imagen-categoria">Sin categoría</p>
+								{% endif %}
+								{% if noticias.1.titulo|length <= 100 %}
+									<p class="imagen-texto-grande-doble">{{noticias.1.titulo}}</p>
+								{% else %}
+									<p class="imagen-texto-grande-doble">{{noticias.1.titulo|slice:":100" }}...</p>
+								{% endif %}
+								{% if noticias.1.descripcion|length <= 100 %}
+									<p class="imagen-texto-chica-doble">{{noticias.1.descripcion}}</p>
+								{% else %}
+									<p class="imagen-texto-chica-doble">{{noticias.1.descripcion|slice:":100" }}...</p>
+								{% endif %}
+							</div>
+						</div>
+					</a>
+				</div>
+			{% elif noticias|length == 1 %}
+				<div class="col-md-12">
+					<a href="/detalle_noticia/{{noticias.0.pk}}">
+						<div class="container-imagen-texto container-imagen-grande container-imagen-simple">
+							{% if noticias.0.imagen %}
+								<img class="imagen-simple" src='{{noticias.0.imagen.url}}' alt="Imagen de la noticia">
+							{% else %}
+								<img class="imagen-simple" src='{% static "app_principal/images/imagen_default_fondo_oscuro.png"%}' alt="Imagen de la noticia">
+							{% endif %}
+							<div class="content-imagen-texto imagen-simple-texto">
+								{% if noticias.0.categoria %}
+									<p class="imagen-categoria" style="background-color: {{ noticias.0.categoria.color }};">{{noticias.0.categoria}}</p>
+								{% else %}
+									<p class="imagen-categoria">Sin categoría</p>
+								{% endif %}
+								{% if noticias.0.titulo|length <= 100 %}
+									<p class="imagen-texto-grande">{{noticias.0.titulo}}</p>
+								{% else %}
+									<p class="imagen-texto-grande">{{noticias.0.titulo|slice:":100" }}...</p>
+								{% endif %}
+								{% if noticias.0.descripcion|length <= 100 %}
+									<p class="imagen-texto-chica">{{noticias.0.descripcion}}</p>
+								{% else %}
+									<p class="imagen-texto-chica">{{noticias.0.descripcion|slice:":100" }}...</p>
+								{% endif %}
+							</div>
+						</div>
+					</a>
+				</div>
+			{% else %}
+				<div class="col-md-12">
+					<h1 class="centrar">No hay noticias cargadas</h1>
+					<br>
+					<div class="centrar">
+                        <a href="home">
+                            <img class="img-home" src='{% static "app_gestion/images/logo.png"%}' alt=" Logo Institución Ejemplo">
+                        </a>
+                    </div>
+				</div>
+			{% endif %}
+		</div>
+	</div>
+</section>
+
 
 <!-- Más noticias
 ================================================== -->
@@ -55,6 +234,9 @@
 	</nav>
 </section>
 
+<!-- Cards del resto de noticias -->
+<div id="contenedor-noticias" class="container"></div>
+
 <!-- Paginación -->
 <div class="row">
 	<div class="col-md-4">
@@ -72,5 +254,8 @@
 	</div>
 </div>
 
-
 {% endblock %}
+
+{% block extrajs%}
+	<script src='{% static "app_principal/js/noticias_visitantes.js"%}'></script>
+{% endblock%}
