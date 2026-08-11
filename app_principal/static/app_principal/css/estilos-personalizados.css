@@ -76,8 +76,11 @@
 	width:6%;
 }
 .imagen-carousel{
-	padding-left: 10%;
-	padding-right: 10%;
+	min-height: 500px !important;
+	min-width: 900px !important;
+	max-width: 900px !important;
+	max-height: 500px !important;
+	display: initial !important;
 }
 .bi::before, [class*=" bi-"]::before, [class^=bi-]::before {
 	margin-top: 20%;
@@ -1362,7 +1365,7 @@ input#fecha-desde{
 
 
 
-/* ------------------------------------- Estilos de la plantilla ------------------------------------- */
+/* ------------------------------------- Estilos Varios ------------------------------------- */
 
 
 
@@ -2257,8 +2260,11 @@ label {
 		max-height: 290px;
 	}
 	.imagen-carousel {
-		padding-left: 15%;
-		padding-right: 15%;
+		min-width: 280px !important;
+		max-width: 280px !important;
+		min-height: 150px;
+		max-height: 150px;
+		display: initial !important;
 	}
 	.carousel-control {
 		font-size: x-small;
@@ -2822,8 +2828,11 @@ label {
 		font-size: 90%;
 	}
 	.imagen-carousel {
-		padding-left: 15%;
-		padding-right: 15%;
+		min-height: 400px !important;
+		min-width: 600px !important;
+		max-width: 600px !important;
+		max-height: 400px !important;
+		display: initial !important;
 	}
 	.navbar {
         min-height: 80px;
@@ -4546,6 +4555,13 @@ label {
 	}
 	.carousel-control {
 		font-size: xx-large;
+	}
+	.imagen-carousel{
+		min-height: 800px !important;
+		min-width: 1200px !important;
+		max-width: 1200px !important;
+		max-height: 800px !important;
+		display: initial !important;
 	}
 	
 

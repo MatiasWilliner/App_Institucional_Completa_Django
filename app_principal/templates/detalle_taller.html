@@ -41,7 +41,7 @@
 			<!-- Imágenes -->
 			<div class="carousel-inner">
 				{% for imagen in imagenes %}
-				<div class="item {% if forloop.first %} active {% endif %}">
+				<div class="prueba item {% if forloop.first %} active {% endif %}">
 					<img src="{{imagen.direccion.url}}" alt="{{imagen.titulo}}" class="imagen-carousel">
 				</div>
 				{% endfor %}
@@ -54,6 +54,7 @@
 				<i class="bi bi-chevron-right"></i>
 			</a>
 		</div>
+		<br><br>
 	</div>
 </section>
 

@@ -740,7 +740,7 @@ def editar_taller(request, id):
                         return JsonResponse({'success': False, 'mensaje': 'Error al eliminar la imagen anterior'})
 
                 # Guardar la nueva imagen con nombre personalizado
-                nueva_imagen.name = f"area_{taller.id}.webp"
+                nueva_imagen.name = f"taller_{taller.id}.webp"
                 taller.imagen = nueva_imagen
 
             taller.save()

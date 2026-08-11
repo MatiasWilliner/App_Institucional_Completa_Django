@@ -13,7 +13,7 @@ urlpatterns = [
     path('menu_gestion_general', views.menu_gestion_general, name='menu_gestion_general'),
     path('menu_novedades', views.menu_novedades,name='menu_novedades'),
     path('menu_nuestro_trabajo', views.menu_nuestro_trabajo, name='menu_nuestro_trabajo'),
-    path('submenu_eventos',views.submenu_eventos,name='sumenu_eventos'),
+    path('submenu_eventos',views.submenu_eventos,name='submenu_eventos'),
     path('submenu_noticias',views.submenu_noticias,name='submenu_noticias'),
     path('submenu_talleres',views.submenu_talleres,name='submenu_talleres'),
 

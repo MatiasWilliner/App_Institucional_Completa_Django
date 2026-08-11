@@ -266,7 +266,7 @@ def filtrar_talleres(request):
 # Vista para ver el detalle del taller seleccionado
 def detalle_taller(request, id):
     taller = get_object_or_404(Taller, id=id)
-    imagenes=ImagenExtra.objects.all().filter(taller=taller.pk)
+    imagenes=ImagenExtra.objects.all().filter(taller=taller.pk)[:3]
     return render(request, 'detalle_taller.html', {'taller':taller, 'imagenes':imagenes})
 
 
