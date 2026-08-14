@@ -1,8 +1,11 @@
 import factory
 import datetime
-from PIL import Image
 import io
+
 from django.core.files.uploadedfile import SimpleUploadedFile
+
+from PIL import Image
+
 from app_gestion.models import CategoriaEvento, CategoriaNoticia, Noticia, Evento, Taller, Area, ImagenExtra
 
 

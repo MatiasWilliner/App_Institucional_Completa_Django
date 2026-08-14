@@ -1,18 +1,15 @@
 import datetime
-import io
 import os
 import shutil
 import tempfile
 import pytest
 import json
 
-from PIL import Image
-from unittest.mock import patch
-
 from django.contrib.messages import get_messages
-from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 from django.contrib.auth.models import User
+
+from unittest.mock import patch
 
 from AppCompletaEjemplo.factories import AreaFactory, CategoriaEventoFactory, CategoriaNoticiaFactory, EventoFactory, ImagenExtraFactory, NoticiaFactory, TallerFactory, crear_imagen_jpg, crear_pdf
 from .models import Area, CategoriaEvento, CategoriaNoticia, Evento, ImagenExtra, Noticia, Taller

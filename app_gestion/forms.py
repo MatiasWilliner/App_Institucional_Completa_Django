@@ -1,12 +1,9 @@
-from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth.models import User
 from django import forms
 from django.forms import ModelForm
-from django.forms.models import inlineformset_factory
 from django.core.files.uploadedfile import InMemoryUploadedFile
-from PIL import Image
+
+from PIL import Image, features
 from io import BytesIO
-from PIL import features
 
 from .models import Noticia, CategoriaNoticia, Evento, CategoriaEvento, Taller, Area, ImagenExtra
 

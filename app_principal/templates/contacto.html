@@ -6,6 +6,18 @@
 {% block content %}
 
 
+<!-- Lugar donde se cargan las alertas
+================================================== -->
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert {{ message.tags }} alert-dismissible" role="alert">
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+      {{ message }}
+    </div>
+  {% endfor %}
+{% endif %}
+
+
 <!-- Formulario y datos de contacto
 ================================================== -->
 <section class="section">

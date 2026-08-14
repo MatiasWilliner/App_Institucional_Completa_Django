@@ -1,4 +1,3 @@
-
 // Función para cargar categorías
 function cargarCategorias() {
     $.ajax({

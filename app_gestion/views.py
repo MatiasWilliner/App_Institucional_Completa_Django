@@ -1,3 +1,5 @@
+import os
+
 from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.forms import AuthenticationForm
@@ -5,12 +7,9 @@ from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.urls import reverse
-import os
 
 from .models import CategoriaNoticia, Noticia, CategoriaEvento, Evento, Area, Taller, ImagenExtra
 from .forms import FormularioCategoriaNoticia, FormularioNoticia, FormularioCategoriaEvento, FormularioEvento, FormularioArea, FormularioTaller, FormularioImagenExtra
-
-
 
 
 ####################################################### Vistas para la gestión de usuarios #######################################################

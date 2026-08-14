@@ -1,6 +1,8 @@
 import os
 import re
 import requests
+from email.mime.image import MIMEImage
+from datetime import datetime
 
 from django.template.loader import render_to_string
 from django.http import JsonResponse
@@ -9,14 +11,10 @@ from django.http import JsonResponse, HttpResponse
 from django.shortcuts import redirect, render, get_object_or_404
 from django.core.mail import send_mail, EmailMultiAlternatives
 from django.conf import settings
-from email.mime.image import MIMEImage
-from datetime import datetime
 from django.utils.html import escape
 from django.contrib import messages
 
 from app_gestion.models import Noticia, Evento, CategoriaNoticia, CategoriaEvento, Area, Taller, ImagenExtra
-
-
 
 
 ####################################################### Vistas generales #######################################################

@@ -7,7 +7,7 @@ from django.urls import reverse
 from unittest.mock import patch
 
 from AppCompletaEjemplo.factories import AreaFactory, ImagenExtraFactory, NoticiaFactory, EventoFactory, CategoriaNoticiaFactory, CategoriaEventoFactory, TallerFactory
-from app_gestion.models import CategoriaNoticia, Noticia, CategoriaEvento, Evento, Area, Taller, ImagenExtra
+from app_gestion.models import Noticia, Evento, Area, Taller, ImagenExtra
 
 
 ############################################## Tests sección "Home" #########################################
